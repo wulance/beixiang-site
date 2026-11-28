@@ -8,7 +8,7 @@
 
   const state = {
     lang: "zh",
-    heroId: DATA.bears[0].id,
+    heroKey: null,
     universeCat: "all",
     fabricId: DATA.fabrics[0].id,
     factoryCat: "gardener",
@@ -77,73 +77,133 @@
   }
 
   /* ========================================================================
-     01. HERO FLAGSHIP BEAR STAGE & 4-BEAR DOCK
+     01. HERO (P0): "EVERY BEAR HAS A BIRTHDAY" + SEASONAL LEAD
      ======================================================================== */
-  function getHeroBears() {
-    return DATA.bears.filter((b) => b.heroFeatured);
+  const HERO = DATA.hero;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const heroName = (h) => h.key.charAt(0).toUpperCase() + h.key.slice(1);
+  const heroByKey = (key) => HERO.lineup.find((h) => h.key === key);
+
+  function seasonalLeadKey(date) {
+    const md = String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+    const slot = HERO.seasonalLead.find((r) => md >= r.from && md <= r.to);
+    return slot ? slot.bear : HERO.fallback;
   }
 
-  function renderHeroDock() {
-    const dock = $("#heroDock");
-    if (!dock) return;
-    const heroes = getHeroBears();
-    dock.innerHTML = heroes
-      .map((b) => {
-        const active = b.id === state.heroId ? "active" : "";
-        const name = state.lang === "zh" ? b.shortZh : b.shortEn;
-        const sub = state.lang === "zh" ? b.seriesZh : b.seriesEn;
+  // Default = seasonal lead for today. ?date=YYYY-MM-DD previews a season; ?bear=<key> forces one.
+  (function pickInitialHero() {
+    const q = new URLSearchParams(window.location.search);
+    const dateParam = q.get("date") || "";
+    const today = /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? new Date(dateParam + "T12:00:00") : new Date();
+    state.heroKey = heroByKey(q.get("bear")) ? q.get("bear") : seasonalLeadKey(today);
+  })();
+
+  function renderHeroTabs() {
+    const tabs = $("#heroTabs");
+    if (!tabs) return;
+    tabs.innerHTML = HERO.lineup
+      .map((h) => {
+        const on = h.key === state.heroKey;
         return `
-          <button type="button" class="dock-item ${active}" data-hero-id="${b.id}" role="tab" aria-selected="${b.id === state.heroId}">
-            <img src="${b.img}" alt="${name}">
-            <div class="dock-item-text">
-              <strong>${name}</strong>
-              <span>${sub}</span>
-            </div>
-          </button>
-        `;
+          <button type="button" class="bx-tab" role="tab" id="heroTab-${h.key}" data-hero-key="${h.key}"
+                  aria-selected="${on}" aria-controls="heroPanel" tabindex="${on ? 0 : -1}">
+            <span class="bx-t-date bx-note">${h.date}</span>
+            <span class="bx-t-name">${heroName(h)}<span class="bx-t-series bx-note">${h[state.lang].series}</span></span>
+            <img src="${h.img}" alt="" width="${h.w}" height="${h.h}" loading="lazy">
+          </button>`;
       })
       .join("");
-
-    dock.querySelectorAll(".dock-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (btn.dataset.heroId !== state.heroId) {
-          state.heroId = btn.dataset.heroId;
-          updateHeroStage(true);
-          renderHeroDock();
-        }
-      });
-    });
   }
 
-  function updateHeroStage(animate) {
-    const bear = DATA.bears.find((b) => b.id === state.heroId) || DATA.bears[0];
+  function renderHeroText() {
+    const h = heroByKey(state.heroKey);
+    const d = h[state.lang];
+    const n = heroName(h);
+    const zh = state.lang === "zh";
+    $("#hero").dataset.bear = h.key;
+    $("#heroNo").textContent = `No.${h.no} / 04`;
+    $("#heroDate").textContent = h.date;
+    $("#heroDateGiant").textContent = h.date;
+    $("#heroName").textContent = n;
+    $("#heroFullName").textContent = d.full;
+    $("#heroBio").textContent = d.bio;
+    $("#heroSpecs").innerHTML = [d.fabric, h.size, zh ? `起订 ${h.moq} 件` : `MOQ ${h.moq} pcs`]
+      .map((x) => `<li>${x}</li>`)
+      .join("");
+    $("#heroMeetBtn").textContent = zh ? `认识 ${n} →` : `Meet ${n} →`;
+    $("#heroCustomBtn").textContent = zh ? `以 ${n} 为原型定制` : `Customise ${n}`;
+    $("#heroPanel").setAttribute("aria-labelledby", `heroTab-${h.key}`);
+    $("#heroBearImg").alt = d.alt;
+  }
+
+  function setHeroImage(h, animate) {
     const img = $("#heroBearImg");
-    const ambient = $("#heroAmbient");
-
-    const swapContent = () => {
-      if (img) {
-        img.src = bear.img;
-        img.alt = state.lang === "zh" ? bear.nameZh : bear.nameEn;
+    const swap = () => {
+      img.classList.remove("is-leaving");
+      img.width = h.w;
+      img.height = h.h;
+      img.toggleAttribute("data-wide", !!h.wide);
+      img.src = h.img;
+      if (animate) {
+        img.classList.remove("is-entering");
+        void img.offsetWidth;
+        img.classList.add("is-entering");
       }
-      if (ambient && bear.ambient) {
-        ambient.style.background = bear.ambient;
-      }
-      $("#heroEditionTag").textContent = state.lang === "zh" ? bear.editionZh : bear.editionEn;
-      $("#heroBornTag").textContent = `BORN ${bear.born} · ${bear.sku}`;
-      $("#heroBearName").textContent = state.lang === "zh" ? bear.nameZh : bear.nameEn;
-      $("#heroBearFabric").textContent = state.lang === "zh" ? bear.fabricZh : bear.fabricEn;
-      $("#heroBearBio").textContent = state.lang === "zh" ? bear.bioZh : bear.bioEn;
     };
+    if (!animate || reduceMotion.matches) return swap();
+    img.classList.add("is-leaving");
+    setTimeout(swap, 170);
+  }
 
-    if (animate && img) {
-      img.classList.add("is-switching");
-      setTimeout(() => {
-        swapContent();
-        img.classList.remove("is-switching");
-      }, 180);
-    } else {
-      swapContent();
-    }
+  function renderHero() {
+    renderHeroTabs();
+    renderHeroText();
+  }
+
+  function selectHero(key, focus) {
+    if (key === state.heroKey || !heroByKey(key)) return;
+    state.heroKey = key;
+    renderHero();
+    setHeroImage(heroByKey(key), true);
+    if (focus) $(`#heroTab-${key}`).focus();
+  }
+
+  function initHero() {
+    setHeroImage(heroByKey(state.heroKey), false);
+    const tabs = $("#heroTabs");
+    tabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".bx-tab");
+      if (btn) selectHero(btn.dataset.heroKey);
+    });
+    tabs.addEventListener("keydown", (e) => {
+      const keys = HERO.lineup.map((h) => h.key);
+      const i = keys.indexOf(state.heroKey);
+      const step = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: keys.length - 1 - i }[e.key];
+      if (step === undefined) return;
+      e.preventDefault();
+      selectHero(keys[(i + step + keys.length) % keys.length], true);
+    });
+
+    // Signature motion: squeeze the bear and it springs back.
+    const img = $("#heroBearImg");
+    img.addEventListener("pointerdown", () => img.classList.add("is-pressed"));
+    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) =>
+      img.addEventListener(ev, () => img.classList.remove("is-pressed"))
+    );
+
+    $("#heroMeetBtn").addEventListener("click", () => {
+      const bear = DATA.bears.find((b) => b.id === heroByKey(state.heroKey).bearId);
+      if (bear) openDetailModal(bear);
+    });
+    $("#heroCustomBtn").addEventListener("click", () => {
+      const h = heroByKey(state.heroKey);
+      if (DATA.oemOptions.s1.some((o) => o.id === h.oemS1)) {
+        state.oem.s1 = h.oemS1;
+        renderOemConfigurator();
+      }
+      const oem = document.getElementById("oem");
+      if (oem) oem.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
   }
 
   /* ========================================================================
@@ -657,28 +717,23 @@
      ======================================================================== */
   function initScrollEffects() {
     const header = $("#siteHeader");
-    const progress = $("#scrollProgress");
-    const navItems = $$(".nav-item");
+    const navItems = $$(".bx-nav a[data-section]");
+    // Craft mark belongs to the "Fabrics & Craft" nav item.
+    const navFor = { universe: "universe", fabrics: "fabrics", "craft-mark": "fabrics", factory: "factory", oem: "oem" };
     const sections = ["hero", "universe", "fabrics", "craft-mark", "factory", "oem"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
     const onScroll = () => {
       const y = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress && maxScroll > 0) {
-        progress.style.width = `${Math.min(100, (y / maxScroll) * 100)}%`;
-      }
-      if (header) {
-        header.classList.toggle("scrolled", y > 32);
-      }
-
+      if (header) header.classList.toggle("is-scrolled", y > 8);
       let activeId = "hero";
       for (const sec of sections) {
         if (y + 180 >= sec.offsetTop) activeId = sec.id;
       }
       navItems.forEach((a) => {
-        a.classList.toggle("active", a.dataset.section === activeId);
+        if (a.dataset.section === navFor[activeId]) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
       });
     };
 
@@ -708,21 +763,23 @@
         }
       });
     }, 350);
+  }
 
-    // Gentle cursor parallax on Hero Stage Card
-    const card = $("#heroStageCard");
-    const frame = $("#heroBearFrame");
-    if (card && frame && window.matchMedia("(pointer:fine)").matches) {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const rx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ry = (e.clientY - rect.top) / rect.height - 0.5;
-        frame.style.transform = `translate3d(${rx * 12}px, ${ry * 10}px, 0)`;
-      });
-      card.addEventListener("mouseleave", () => {
-        frame.style.transform = "translate3d(0,0,0)";
-      });
-    }
+  function initMobileMenu() {
+    const btn = $("#menuBtn");
+    const menu = $("#mobileMenu");
+    if (!btn || !menu) return;
+    const setOpen = (open) => {
+      btn.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
+    };
+    btn.addEventListener("click", () => setOpen(menu.hidden));
+    menu.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
   }
 
   /* ========================================================================
@@ -732,16 +789,6 @@
     $("#langToggle").addEventListener("click", () => {
       state.lang = state.lang === "zh" ? "en" : "zh";
       renderAll();
-    });
-
-    $("#heroDetailBtn").addEventListener("click", () => {
-      const bear = DATA.bears.find((b) => b.id === state.heroId);
-      if (bear) openDetailModal(bear);
-    });
-
-    $("#heroAddBtn").addEventListener("click", () => {
-      const bear = DATA.bears.find((b) => b.id === state.heroId);
-      if (bear) addBearToBag(bear, bear.defaultSize, bear.packs[0]);
     });
 
     $$("#universeFilters .filter-pill").forEach((btn) => {
@@ -833,8 +880,7 @@
 
   function renderAll() {
     applyI18n();
-    renderHeroDock();
-    updateHeroStage(false);
+    renderHero();
     renderBearGrid();
     renderFabrics();
     renderCraftMark();
@@ -844,6 +890,8 @@
   }
 
   renderAll();
+  initHero();
   bindEvents();
   initScrollEffects();
+  initMobileMenu();
 })();

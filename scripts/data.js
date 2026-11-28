@@ -333,8 +333,41 @@ window.BEIXIANG_ATELIER = {
     ]
   },
 
+  /* P0 hero: "Every bear has a birthday". Lineup in calendar order (No.01–04). */
+  hero: {
+    /* Which bear leads the home hero, by the visitor's local month-day (inclusive).
+       APPROVED by the owner (Nov 2026): the seasonal principle and these exact ranges. */
+    seasonalLead: [
+      { from: "01-01", to: "05-31", bear: "bibi" },  // spring garden; born 05.20
+      { from: "06-01", to: "08-31", bear: "milo" },  // summer travel; born 08.18
+      { from: "09-01", to: "10-31", bear: "nox" },   // Halloween; born 10.31
+      { from: "11-01", to: "12-31", bear: "noel" }   // winter holidays; born 12.24
+    ],
+    fallback: "noel",
+    lineup: [
+      { key: "milo", bearId: "milo-suitcase", oemS1: "suitcase", no: "01", date: "08.18", img: "assets/hero/milo.webp", w: 874, h: 603, wide: true, size: "28cm", moq: 300,
+        zh: { full: "星旅手提箱熊", series: "礼盒纪念", bio: "“提着奶油色小皮箱，随时准备出发。”", fabric: "复古蜂蜜波浪乱毛绒", alt: "Milo：蜂蜜色卷毛熊，靠着一只奶油色手提箱挥手" },
+        en: { full: "Explorer Suitcase Bear", series: "Gift Series", bio: "“Always packed, always ready to go.”", fabric: "Tousled honey plush", alt: "Milo, a curly honey bear waving beside a cream suitcase" } },
+      { key: "nox", bearId: "nox-wing", oemS1: "wing", no: "02", date: "10.31", img: "assets/hero/nox.webp", w: 882, h: 831, size: "24cm", moq: 500,
+        zh: { full: "暗夜星翼连体衣熊", series: "翅膀变装", bio: "“扮成酷酷的小飞龙，肚皮却像奶油一样软。”", fabric: "丝光暗夜长绒 × 麂皮绒翼", alt: "Nox：奶白色熊穿着午夜蓝连帽衣，背后一对深灰翅膀" },
+        en: { full: "Midnight Wing Bear", series: "Costume Series", bio: "“Dressed as a little night dragon, soft as cream underneath.”", fabric: "Silky midnight fur × suede wings", alt: "Nox, an ivory bear in a midnight-blue hooded suit with dark wings" } },
+      { key: "noel", bearId: "noel-velvet", oemS1: "velvet", no: "03", date: "12.24", img: "assets/hero/noel.webp", w: 769, h: 876, size: "28cm", moq: 300,
+        zh: { full: "松林丝绒礼帽熊", series: "礼盒纪念", bio: "“歪戴一顶松绿丝绒帽，专程赴一场冬日之约。”", fabric: "香槟燕麦乱毛 × 松绿丝绒", alt: "Noel：香槟色卷毛熊，戴松绿色丝绒尖帽，系绿色缎带蝴蝶结" },
+        en: { full: "Pine Velvet Festive Bear", series: "Gift Series", bio: "“A pine-velvet cap on a tilt, off to a winter date.”", fabric: "Champagne plush × pine velvet", alt: "Noel, a champagne curly bear in a pine-green velvet cap and satin bow" } },
+      { key: "bibi", bearId: "bibi-honeybee", oemS1: "bee", no: "04", date: "05.20", img: "assets/hero/bibi.webp", w: 790, h: 877, size: "24cm", moq: 500,
+        zh: { full: "蜂蜜条纹翅膀熊", series: "翅膀变装", bio: "“明明爱打盹，却坚持穿着蜜蜂装去巡视花园。”", fabric: "蜜金咖条纹绒 × 菱格天鹅绒翼", alt: "Bibi：浅色小熊穿着咖啡与蜜金条纹的蜜蜂连体衣，背后有绗缝翅膀" },
+        en: { full: "Honeybee Winged Bear", series: "Costume Series", bio: "“A sleepy bear who insists on patrolling the garden in a bee suit.”", fabric: "Striped plush × quilted velvet wings", alt: "Bibi, a pale bear in a striped honeybee suit with quilted wings" } }
+    ]
+  },
+
   i18n: {
     zh: {
+      nav_characters: "熊族角色",
+      nav_craft: "面料与工艺",
+      nav_factory_p0: "工厂实拍",
+      cta_sample: "发起打样",
+      hero_born: "生日",
+      hero_claim: "每只熊，都有生日。",
       brand_sub: "PLUSH ATELIER",
       nav_hero: "首页主角",
       nav_universe: "熊族 IP 系列",
@@ -408,6 +441,12 @@ window.BEIXIANG_ATELIER = {
       rfq_email: "唤起邮件客户端发送 ↗"
     },
     en: {
+      nav_characters: "Characters",
+      nav_craft: "Fabrics & Craft",
+      nav_factory_p0: "Factory",
+      cta_sample: "Start a sample",
+      hero_born: "Born",
+      hero_claim: "Every bear has a birthday.",
       brand_sub: "PLUSH ATELIER",
       nav_hero: "Spotlight",
       nav_universe: "Series 01 Bears",

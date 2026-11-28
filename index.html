@@ -8,145 +8,81 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo/mascot.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=30">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Young+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css?v=31">
+  <link rel="stylesheet" href="styles/tokens.css?v=31">
+  <link rel="stylesheet" href="styles/hero.css?v=31">
 </head>
 <body>
 
-  <!-- Scroll Progress Hairline -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <!-- Floating Glass Pill Navigation -->
-  <header class="site-header" id="siteHeader">
-    <div class="header-inner">
-      <a href="#hero" class="brand-link" aria-label="Beixiang Atelier Home">
-        <img src="assets/logo/logo-cropped.svg" alt="Beixiang 贝翔玩具" class="brand-logo">
-        <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-sub" data-i18n="brand_sub">PLUSH ATELIER</span>
+  <!-- Header (P0): solid cream, four sections, sample list, one orange CTA -->
+  <header class="bx-bar" id="siteHeader">
+    <div class="bx-shell bx-bar-inner">
+      <a href="#hero" class="bx-brand" aria-label="Beixiang 贝翔玩具 · Home">
+        <img src="assets/logo/logo-cropped.svg" alt="Beixiang 贝翔玩具" width="160" height="62">
       </a>
-
-      <nav class="nav-pill" aria-label="Primary Navigation">
-        <a href="#hero" class="nav-item active" data-section="hero" data-i18n="nav_hero">首页主角</a>
-        <a href="#universe" class="nav-item" data-section="universe" data-i18n="nav_universe">熊族 IP 宇宙</a>
-        <a href="#fabrics" class="nav-item" data-section="fabrics" data-i18n="nav_fabrics">面料与手感</a>
-        <a href="#craft-mark" class="nav-item" data-section="craft-mark" data-i18n="nav_mark">贝翔印记</a>
-        <a href="#factory" class="nav-item" data-section="factory" data-i18n="nav_factory">实拍产线</a>
-        <a href="#oem" class="nav-item" data-section="oem" data-i18n="nav_oem">OEM 定制</a>
+      <nav class="bx-nav" aria-label="Primary">
+        <a href="#universe" data-section="universe" data-i18n="nav_characters">熊族角色</a>
+        <a href="#fabrics" data-section="fabrics" data-i18n="nav_craft">面料与工艺</a>
+        <a href="#factory" data-section="factory" data-i18n="nav_factory_p0">工厂实拍</a>
+        <a href="#oem" data-section="oem" data-i18n="nav_oem">OEM 定制</a>
       </nav>
-
-      <div class="header-actions">
-        <button type="button" class="lang-pill" id="langToggle" aria-label="Switch Language">
-          <span class="lang-opt active" data-lang="zh">中</span>
-          <span class="lang-opt" data-lang="en">EN</span>
+      <div class="bx-actions">
+        <button type="button" class="bx-lang" id="langToggle" aria-label="切换语言 / Switch language">
+          <span class="lang-opt active" data-lang="zh">中</span> / <span class="lang-opt" data-lang="en">EN</span>
         </button>
-        <button type="button" class="bag-pill" id="openBagBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span data-i18n="bag_label">选样单</span>
-          <span class="bag-badge" id="bagCount">0</span>
+        <button type="button" class="bx-samples" id="openBagBtn">
+          <span class="bx-samples-label" data-i18n="bag_label">选样单</span>
+          <span class="bx-count" id="bagCount">0</span>
         </button>
+        <a href="#oem" class="bx-btn bx-btn-accent bx-btn-sm" data-i18n="cta_sample">发起打样</a>
+        <button type="button" class="bx-menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu"><span></span></button>
       </div>
     </div>
+    <nav class="bx-menu" id="mobileMenu" aria-label="Mobile" hidden>
+      <a href="#universe" data-i18n="nav_characters">熊族角色</a>
+      <a href="#fabrics" data-i18n="nav_craft">面料与工艺</a>
+      <a href="#factory" data-i18n="nav_factory_p0">工厂实拍</a>
+      <a href="#oem" data-i18n="nav_oem">OEM 定制</a>
+      <a href="#oem" class="bx-btn bx-btn-accent" data-i18n="cta_sample">发起打样</a>
+    </nav>
   </header>
-
-  <!-- Mobile Bottom Quick Dock -->
-  <nav class="mobile-nav" aria-label="Mobile Navigation">
-    <a href="#universe" data-i18n="nav_universe">熊族 IP</a>
-    <a href="#fabrics" data-i18n="nav_fabrics">面料手感</a>
-    <a href="#craft-mark" data-i18n="nav_mark">品质印记</a>
-    <a href="#factory" data-i18n="nav_factory">大货实拍</a>
-    <a href="#oem" data-i18n="nav_oem">OEM 定制</a>
-  </nav>
 
   <main>
 
     <!-- ================================================================
-         01. FLAGSHIP EDITORIAL HERO (Pure Studio White × Floating Bear IP)
+         01. HERO (P0): "Every bear has a birthday"
+         The lead bear follows the season (DATA.hero.seasonalLead, owner-approved).
+         Static markup shows Noel, the current lead, for the first paint.
          ================================================================ -->
-    <section class="hero-section" id="hero">
-      <div class="hero-ambient" id="heroAmbient" aria-hidden="true"></div>
-      <div class="container hero-grid">
-
-        <!-- Left Editorial Narrative -->
-        <div class="hero-copy reveal-up">
-          <div class="eyebrow-pill">
-            <span class="eyebrow-dot"></span>
-            <span data-i18n="hero_eyebrow">BEIXIANG® SOFT-CUDDLY ATELIER · 邢台源头毛绒智造</span>
+    <section class="bx-stage" id="hero" data-bear="noel" aria-labelledby="heroClaim">
+      <div class="bx-shell bx-stage-grid">
+        <div class="bx-copy">
+          <p class="bx-stamp bx-note"><span class="bx-dot" aria-hidden="true"></span><span id="heroNo">No.03 / 04</span> · <span data-i18n="hero_born">生日</span> <strong id="heroDate">12.24</strong></p>
+          <!-- Headline: WORKING COPY, not final (owner review, Nov 2026). -->
+          <h1 class="bx-claim" id="heroClaim" data-i18n="hero_claim">每只熊，都有生日。</h1>
+          <div class="bx-nameblock" id="heroPanel" role="tabpanel" aria-labelledby="heroTab-noel">
+            <h2 class="bx-name" id="heroName">Noel</h2>
+            <p class="bx-fullname" id="heroFullName">松林丝绒礼帽熊</p>
           </div>
-
-          <h1 class="hero-title" id="heroTitle">
-            <span data-i18n="hero_title_1">把一只毛绒熊，</span><br>
-            <span class="title-accent" data-i18n="hero_title_2">做成值得珍藏的品牌符号。</span>
-          </h1>
-
-          <p class="hero-desc" data-i18n="hero_desc">
-            融合伦敦疗愈系角色审美、德系传世工艺标准与柔性源头智造。从原创熊族 IP 企划、进口级长绒与异材质娃衣打版，到出口全检大货交付，为全球品牌方与买手打造真正有溢价力的毛绒主角。
-          </p>
-
-          <div class="hero-cta-row">
-            <a href="#universe" class="btn-pill btn-dark" data-i18n="hero_cta_primary">探索 4 款旗舰熊 IP</a>
-            <a href="#oem" class="btn-pill btn-outline" data-i18n="hero_cta_secondary">发起打版与寄样 →</a>
-          </div>
-
-          <div class="hero-metrics">
-            <div class="metric-item">
-              <strong data-i18n="metric_1_val">5–7 天</strong>
-              <span data-i18n="metric_1_lbl">3D 纸样极速出头版</span>
-            </div>
-            <div class="metric-sep" aria-hidden="true"></div>
-            <div class="metric-item">
-              <strong data-i18n="metric_2_val">100%</strong>
-              <span data-i18n="metric_2_lbl">龙门过针与拉力全检</span>
-            </div>
-            <div class="metric-sep" aria-hidden="true"></div>
-            <div class="metric-item">
-              <strong data-i18n="metric_3_val">EN71 · ASTM</strong>
-              <span data-i18n="metric_3_lbl">欧美出口合规标准</span>
-            </div>
+          <p class="bx-bio" id="heroBio">“歪戴一顶松绿丝绒帽，专程赴一场冬日之约。”</p>
+          <ul class="bx-specs bx-note" id="heroSpecs"><li>香槟燕麦乱毛 × 松绿丝绒</li><li>28cm</li><li>起订 300 件</li></ul>
+          <div class="bx-ctas">
+            <button type="button" class="bx-btn bx-btn-accent" id="heroMeetBtn">认识 Noel →</button>
+            <button type="button" class="bx-textlink" id="heroCustomBtn">以 Noel 为原型定制</button>
           </div>
         </div>
 
-        <!-- Right Interactive Pure-White Studio Stage -->
-        <div class="hero-stage-wrap reveal-up delay-1">
-          <div class="hero-stage-card" id="heroStageCard">
-            <div class="stage-top-meta">
-              <span class="stage-edition-tag" id="heroEditionTag">SIGNATURE GIFT EDITION</span>
-              <span class="stage-born-tag" id="heroBornTag">BORN 08.18 · NO.01</span>
-            </div>
-
-            <div class="hero-bear-frame" id="heroBearFrame">
-              <img id="heroBearImg" src="assets/studio/s1-suitcase-bear.jpg" alt="Milo Explorer Suitcase Bear" class="hero-bear-img">
-            </div>
-
-            <!-- Floating Character Passport Card (Jellycat × Squishmallows) -->
-            <div class="hero-passport" id="heroPassport">
-              <div class="passport-main">
-                <div class="passport-name-row">
-                  <h2 id="heroBearName">Milo · 星旅手提箱熊</h2>
-                  <span class="passport-fabric-chip" id="heroBearFabric">复古蜂蜜乱毛绒</span>
-                </div>
-                <p id="heroBearBio">“提着复古奶油小皮箱随时准备出发，蓬松大脚掌稳坐桌面，把温柔装进礼盒。”</p>
-              </div>
-              <div class="passport-actions">
-                <button type="button" class="btn-mini-ghost" id="heroDetailBtn" data-i18n="btn_view_passport">查看档案</button>
-                <button type="button" class="btn-mini-dark" id="heroAddBtn" data-i18n="btn_add_sample">+ 加入选样</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4 Flagship Pure-White Bear Switcher Dock -->
-          <div class="hero-dock" id="heroDock" role="tablist" aria-label="Switch Hero Bear"></div>
+        <div class="bx-bear-area">
+          <div class="bx-halo" aria-hidden="true"></div>
+          <p class="bx-date-giant" id="heroDateGiant" aria-hidden="true">12.24</p>
+          <figure class="bx-bear">
+            <img id="heroBearImg" src="assets/hero/noel.webp" width="769" height="876" alt="Noel：香槟色卷毛熊，戴松绿色丝绒尖帽，系绿色缎带蝴蝶结">
+          </figure>
         </div>
 
+        <div class="bx-tabs" role="tablist" aria-label="Series 01" id="heroTabs"></div>
       </div>
-
-      <a href="#universe" class="scroll-cue" aria-label="Scroll to Bear Universe">
-        <span class="scroll-mouse"></span>
-        <span data-i18n="scroll_cue">向下探索熊族宇宙</span>
-      </a>
     </section>
 
     <!-- ================================================================
@@ -458,7 +394,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="scripts/data.js?v=30"></script>
-  <script src="scripts/app.js?v=30"></script>
+  <script src="scripts/data.js?v=31"></script>
+  <script src="scripts/app.js?v=31"></script>
 </body>
 </html>

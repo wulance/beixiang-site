@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Beixiang — P0 design tokens (proposal, for review)
+   Concept: "Every bear has a birthday" · warm light studio · logo orange is the only accent.
+   Source of truth for values: tokens.json (same values, design-token format).
+   Contrast ratios are WCAG 2.x, measured against --bx-cream unless noted.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colour · base palette ---------- */
+
+  /* The one accent: the exact orange in assets/logo/logo-cropped.svg (rgb 92.2% 36.9% 10.2%). */
+  --bx-orange: #EB5E1A;          /* fills, the birthday stamp, active markers, large text ≥24px (3.15:1) */
+  --bx-orange-deep: #C2470C;     /* same hue, darker: small orange text (4.61:1) and button hover fill */
+
+  --bx-cocoa: #2A1D15;           /* ink: all text (15.06:1); also the label colour on orange (4.78:1) */
+  --bx-cocoa-soft: #6E5B4D;      /* secondary text (5.92:1) */
+  --bx-cream: #FBF5EA;           /* the stage: page background */
+  --bx-cream-deep: #F4EADB;      /* a step down: tab strip, quiet panels (cocoa 13.73:1, cocoa-soft 5.40:1) */
+  --bx-paper: #FFFCF6;           /* text on --bx-orange-deep (4.88:1) */
+  --bx-honey: #E8B873;           /* decorative only, never text (1.68:1) */
+  --bx-line: rgba(42, 29, 21, 0.14);
+
+  /* ---------- Colour · character halos (decorative only, never behind text) ----------
+     Each character owns one colour, used only around that bear: the halo and its giant date. */
+  --bx-milo-halo: #F3D9B1;  --bx-milo-date: #ECC891;   /* honey suitcase */
+  --bx-nox-halo:  #DCE1EE;  --bx-nox-date:  #BEC7DE;   /* midnight */
+  --bx-noel-halo: #D8E8DC;  --bx-noel-date: #B7D3C0;   /* pine */
+  --bx-bibi-halo: #F7E4A6;  --bx-bibi-date: #EFD072;   /* honeybee */
+
+  /* ---------- Colour · semantic roles (use these in components) ---------- */
+  --color-bg: var(--bx-cream);
+  --color-bg-quiet: var(--bx-cream-deep);
+  --color-text: var(--bx-cocoa);
+  --color-text-muted: var(--bx-cocoa-soft);
+  --color-accent: var(--bx-orange);
+  --color-accent-text: var(--bx-orange-deep);   /* orange words under 24px */
+  --color-on-accent: var(--bx-cocoa);           /* label on an orange button; white fails (3.42:1) */
+  --color-accent-hover: var(--bx-orange-deep);
+  --color-on-accent-hover: var(--bx-paper);
+  --color-line: var(--bx-line);
+  --color-focus: var(--bx-orange-deep);
+
+  /* ---------- Type · families ---------- */
+  /* Display: Young Serif (OFL) for Latin, a confident bookish serif, deliberately not
+     Jintongyang's Fraunces. Chinese falls through to Noto Serif SC at 900. */
+  --font-display: "Young Serif", "Noto Serif SC", "Songti SC", serif;
+  --font-display-zh: "Noto Serif SC", "Songti SC", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  /* Notes: birthday stamps, sizes, MOQ. One mono face for every "label" voice. */
+  --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, monospace;
+
+  /* ---------- Type · scale (fluid; min at 360px, max at 1440px+) ---------- */
+  --text-date:      clamp(8.5rem, 20vw, 17rem);       /* giant birthday numerals, decorative, aria-hidden */
+  --text-character: clamp(4.5rem, 13vw, 12.5rem);     /* the character's name: biggest real text */
+  --text-display:   clamp(1.5rem, 2.9vw, 2.75rem);    /* the brand claim (h1) */
+  --text-title:     clamp(1.25rem, 1.9vw, 1.75rem);   /* character's Chinese/English full name */
+  --text-lead:      1.0625rem;                        /* bio quote */
+  --text-body:      1rem;
+  --text-small:     0.875rem;                         /* nav, buttons */
+  --text-note:      0.75rem;                          /* mono notes, uppercase in Latin */
+
+  --leading-tight: 0.9;      /* Latin display */
+  --leading-zh-display: 1.2; /* Chinese display: never squeeze CJK */
+  --leading-body: 1.6;
+  --tracking-display: -0.025em;
+  --tracking-note: 0.08em;
+  --tracking-note-zh: 0.14em;
+  --weight-zh-display: 900;
+  --weight-body: 400;
+  --weight-strong: 600;
+
+  /* ---------- Space (4px base) ---------- */
+  --space-1: 0.25rem;  --space-2: 0.5rem;  --space-3: 0.75rem;  --space-4: 1rem;
+  --space-5: 1.5rem;   --space-6: 2rem;    --space-7: 3rem;     --space-8: 4rem;
+  --shell-max: 90rem;
+  --shell-pad: clamp(1rem, 4vw, 3rem);
+
+  /* ---------- Shape: round only buttons and photos; no shadowed cards ---------- */
+  --radius-button: 999px;
+  --radius-photo: 1.25rem;
+  --radius-none: 0;
+  --shadow-floor: radial-gradient(closest-side, rgba(42, 29, 21, 0.22), rgba(42, 29, 21, 0));
+
+  /* ---------- Motion ---------- */
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  /* "Squish": dips past rest and settles, like stuffing springing back. */
+  --ease-squish: linear(0, 0.55 12%, 0.95 24%, 1.06 34%, 1.03 46%, 0.995 62%, 1);
+  --dur-fast: 160ms;
+  --dur-base: 420ms;
+  --dur-stage: 700ms;   /* character switch: halo colour + bear */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-stage: 0ms; }
+}
