@@ -27,6 +27,14 @@
   --bx-noel-halo: #D8E8DC;  --bx-noel-date: #B7D3C0;   /* pine */
   --bx-bibi-halo: #F7E4A6;  --bx-bibi-date: #EFD072;   /* honeybee */
 
+  /* ---------- Colour · seasonal band (full strength, one band per season) ----------
+     Text on each band uses --bx-*-season-ink. Contrast: Noel 9.21:1, Nox 13.47:1,
+     Milo 8.17:1, Bibi 9.75:1. The band button inverts (ink fill, band-colour label). */
+  --bx-milo-season: #E3AE62;  --bx-milo-season-ink: var(--bx-cocoa);
+  --bx-nox-season:  #1E2747;  --bx-nox-season-ink:  var(--bx-cream);
+  --bx-noel-season: #1F4A3B;  --bx-noel-season-ink: var(--bx-cream);
+  --bx-bibi-season: #F2C230;  --bx-bibi-season-ink: var(--bx-cocoa);
+
   /* ---------- Colour · semantic roles (use these in components) ---------- */
   --color-bg: var(--bx-cream);
   --color-bg-quiet: var(--bx-cream-deep);
@@ -85,11 +93,18 @@
   --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
   /* "Squish": dips past rest and settles, like stuffing springing back. */
   --ease-squish: linear(0, 0.55 12%, 0.95 24%, 1.06 34%, 1.03 46%, 0.995 62%, 1);
+  /* "Plush": a fuller overshoot for things that travel (bears on the floor, tab marker). */
+  --ease-plush: linear(0, 0.4 9%, 0.84 18%, 1.07 28%, 1.12 34%, 1.08 42%, 0.99 58%, 0.99 70%, 1);
+  /* "Spring back": release after a squeeze; overshoots past rest twice, like stuffing. */
+  --ease-spring: linear(0, 0.62 10%, 1.18 22%, 1.24 28%, 1.1 38%, 0.95 50%, 0.97 60%, 1.01 72%, 1);
+  /* Falling page: accelerates away. */
+  --ease-fall: cubic-bezier(0.55, 0, 0.8, 0.35);
+  --dur-travel: 900ms;  /* bears moving along the floor */
   --dur-fast: 160ms;
   --dur-base: 420ms;
   --dur-stage: 700ms;   /* character switch: halo colour + bear */
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-stage: 0ms; }
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-stage: 0ms; --dur-travel: 0ms; }
 }

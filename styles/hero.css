@@ -1,7 +1,20 @@
 /* ==========================================================================
-   BEIXIANG — P0 header + "Every bear has a birthday" hero
+   BEIXIANG — header + "Every bear has a birthday" hero (P0 motion pass)
    Uses styles/tokens.css. Every class is prefixed bx- so nothing here
-   collides with main.css, which still styles the sections below the hero.
+   collides with main.css.
+
+   Motion model
+   - Four bears stand on one cream floor. The lead is full size; its two
+     neighbours stand further back (smaller, higher, softer); the fourth waits
+     behind. Switching slides every bear along the floor on --ease-plush.
+   - Three nested layers per bear so the motions never fight:
+       .bx-floor-item  position on the floor  (travel)
+       .bx-squash      hover / press / release (physics)
+       img             idle breathing          (life)
+   - The birthday is a tear-off calendar page: the old date peels from its
+     binding and falls, the next date is underneath.
+   - Copy leaves and re-enters in step with the bears; the name rises letter
+     by letter.
    ========================================================================== */
 
 @property --bx-halo { syntax: "<color>"; inherits: true; initial-value: #D8E8DC; }
@@ -19,25 +32,36 @@ html { scroll-padding-top: 4.5rem; }
 }
 :lang(zh-CN) .bx-note { letter-spacing: var(--tracking-note-zh); }
 
-/* Buttons: orange fill with a cocoa label (white on the logo orange fails contrast). */
+.bx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Buttons: orange fill, cocoa label; the arrow travels, the press gives ---------- */
 .bx-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: 3rem; padding: 0 var(--space-5); border: 0; border-radius: var(--radius-button);
   font-family: var(--font-sans); font-size: var(--text-small); font-weight: var(--weight-strong);
   cursor: pointer; white-space: nowrap;
-  transition: background-color var(--dur-fast), color var(--dur-fast);
+  transition: background-color var(--dur-fast), color var(--dur-fast), transform var(--dur-base) var(--ease-spring);
 }
+.bx-btn:active { transform: scale(0.96, 0.92); transition-duration: 90ms; transition-timing-function: var(--ease-settle); }
+.bx-btn .bx-arrow { display: inline-block; transition: transform var(--dur-base) var(--ease-plush); }
+.bx-btn:hover .bx-arrow { transform: translateX(0.3rem); }
 .bx-btn-accent { background: var(--color-accent); color: var(--color-on-accent); }
 .bx-btn-accent:hover { background: var(--color-accent-hover); color: var(--color-on-accent-hover); }
 .bx-btn-sm { min-height: 2.5rem; padding: 0 var(--space-4); }
 .bx-textlink {
-  font-size: var(--text-small); font-weight: var(--weight-strong); color: var(--color-text);
-  background: none; border: 0; border-bottom: 1.5px solid var(--color-line); padding: 0 0 2px; cursor: pointer;
-  transition: border-color var(--dur-fast);
+  position: relative; font-size: var(--text-small); font-weight: var(--weight-strong); color: var(--color-text);
+  background: none; border: 0; padding: 0 0 3px; cursor: pointer;
 }
-.bx-textlink:hover { border-color: var(--color-text); }
+.bx-textlink::after { /* underline that redraws from the left on hover */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--color-line);
+  transform-origin: left; transition: background-color var(--dur-fast);
+}
+.bx-textlink:hover::after { background: var(--color-text); animation: bx-redraw var(--dur-base) var(--ease-settle); }
+@keyframes bx-redraw { from { transform: scaleX(0); } }
 
-.bx-bar :focus-visible, .bx-stage :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+.bx-bar :focus-visible, .bx-stage :focus-visible, .bx-season :focus-visible, .bx-mat :focus-visible {
+  outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 4px;
+}
 
 /* ---------- Header: solid cream, no glass pill ---------- */
 .bx-bar {
@@ -47,11 +71,17 @@ html { scroll-padding-top: 4.5rem; }
 }
 .bx-bar.is-scrolled { border-bottom-color: var(--color-line); }
 .bx-bar-inner { display: flex; align-items: center; gap: var(--space-6); height: 4.5rem; }
-.bx-brand img { height: 2rem; width: auto; }
+.bx-brand img { height: 2rem; width: auto; transition: transform var(--dur-base) var(--ease-spring); }
+.bx-brand:hover img { transform: rotate(-4deg) scale(1.04); }
 .bx-nav { display: flex; gap: var(--space-6); margin-inline: auto; font-size: var(--text-small); font-weight: var(--weight-strong); }
-.bx-nav a { padding-block: var(--space-2); border-bottom: 2px solid transparent; transition: border-color var(--dur-fast); }
-.bx-nav a:hover { border-color: var(--color-line); }
-.bx-nav a[aria-current="true"] { border-color: var(--color-accent); }
+.bx-nav a { position: relative; padding-block: var(--space-2); }
+.bx-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
+  background: var(--color-accent); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-plush);
+}
+.bx-nav a:hover::after { transform: scaleX(0.35); }
+.bx-nav a[aria-current="true"]::after { transform: scaleX(1); }
 .bx-actions { display: flex; align-items: center; gap: var(--space-5); font-size: var(--text-small); }
 .bx-lang {
   background: none; border: 0; cursor: pointer; padding: var(--space-2) 0;
@@ -71,8 +101,10 @@ html { scroll-padding-top: 4.5rem; }
   font-family: var(--font-mono); font-size: var(--text-note); min-width: 1.5rem; height: 1.5rem; padding: 0 0.35rem;
   border-radius: var(--radius-button); display: inline-grid; place-items: center; border: 1.5px solid var(--color-line);
 }
+.bx-samples .bx-count.is-bump { animation: bx-bump var(--dur-stage) var(--ease-spring); }
+@keyframes bx-bump { 30% { transform: scale(1.35, 0.8); background: var(--color-accent); border-color: var(--color-accent); } }
 .bx-menu-btn { display: none; width: 2.5rem; height: 2.5rem; place-items: center; background: none; border: 0; cursor: pointer; }
-.bx-menu-btn span, .bx-menu-btn span::before { display: block; width: 1.25rem; height: 2px; background: var(--color-text); border-radius: 2px; position: relative; }
+.bx-menu-btn span, .bx-menu-btn span::before { display: block; width: 1.25rem; height: 2px; background: var(--color-text); border-radius: 2px; position: relative; transition: transform var(--dur-base) var(--ease-plush), top var(--dur-base) var(--ease-plush); }
 .bx-menu-btn span { transform: translateY(-3px); }
 .bx-menu-btn span::before { content: ""; position: absolute; top: 6px; }
 .bx-menu-btn[aria-expanded="true"] span { transform: translateY(0) rotate(45deg); }
@@ -82,10 +114,12 @@ html { scroll-padding-top: 4.5rem; }
 .bx-menu { display: none; }
 .bx-menu[hidden] { display: none !important; }
 
-/* ---------- Stage ---------- */
+/* ==========================================================================
+   STAGE
+   ========================================================================== */
 .bx-stage {
   --bx-halo: var(--bx-noel-halo); --bx-date: var(--bx-noel-date);
-  transition: --bx-halo var(--dur-stage) var(--ease-settle), --bx-date var(--dur-stage) var(--ease-settle);
+  transition: --bx-halo var(--dur-travel) var(--ease-settle), --bx-date var(--dur-travel) var(--ease-settle);
   position: relative; overflow: clip; background: var(--color-bg); color: var(--color-text);
   font-family: var(--font-sans); line-height: var(--leading-body);
 }
@@ -99,7 +133,9 @@ html { scroll-padding-top: 4.5rem; }
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 1fr auto;
   column-gap: var(--space-6);
 }
-.bx-copy { grid-column: 1; grid-row: 1; align-self: center; display: flex; flex-direction: column; align-items: flex-start; padding-block: var(--space-6); position: relative; z-index: 2; }
+
+/* ---------- Copy (leaves and re-enters with the bears) ---------- */
+.bx-copy { grid-column: 1; grid-row: 1; align-self: center; display: flex; flex-direction: column; align-items: flex-start; padding-block: var(--space-6); position: relative; z-index: 3; }
 .bx-stamp { display: inline-flex; align-items: center; gap: var(--space-2); }
 .bx-stamp .bx-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-accent); }
 .bx-stamp strong { color: var(--color-text); font-weight: 500; }
@@ -115,8 +151,10 @@ html { scroll-padding-top: 4.5rem; }
 .bx-name {
   font-family: var(--font-display); font-weight: 400; color: var(--color-text);
   font-size: var(--text-character); line-height: var(--leading-tight); letter-spacing: var(--tracking-display);
-  margin-left: -0.04em;
+  margin-left: -0.04em; display: flex;
 }
+/* Each letter of the name is a span; it rises into place on change. */
+.bx-name .bx-l { display: inline-block; transform-origin: 50% 100%; }
 .bx-fullname { margin-top: var(--space-2); font-family: var(--font-display-zh); font-weight: var(--weight-zh-display); font-size: var(--text-title); line-height: 1.3; }
 :lang(en) .bx-fullname { font-family: var(--font-display); font-weight: 400; }
 .bx-bio { margin-top: var(--space-5); max-width: 30ch; font-size: var(--text-lead); color: var(--color-text-muted); }
@@ -125,61 +163,133 @@ html { scroll-padding-top: 4.5rem; }
 .bx-specs li + li::before { content: "·"; margin-right: var(--space-4); color: var(--color-line); }
 .bx-ctas { margin-top: var(--space-6); display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
 
-/* The bear: cut-out on a halo of its own colour, its birthday behind its head. */
-.bx-bear-area { grid-column: 2; grid-row: 1; position: relative; min-height: 0; }
+/* Sync: .is-out fades the copy up and away; .is-in brings each line back with a stagger. */
+.bx-sync { transition: opacity 160ms linear, transform 160ms var(--ease-settle); }
+.bx-copy.is-out .bx-sync { opacity: 0; transform: translateY(-0.4rem); }
+.bx-copy.is-in .bx-sync { animation: bx-rise 620ms var(--ease-settle) both; animation-delay: calc(var(--d, 0) * 55ms + 60ms); }
+.bx-copy.is-in .bx-name .bx-l { animation: bx-letter 760ms var(--ease-plush) both; animation-delay: calc(var(--i, 0) * 38ms + 40ms); }
+@keyframes bx-rise { from { opacity: 0; transform: translateY(0.9rem); } }
+@keyframes bx-letter { from { opacity: 0; transform: translateY(0.45em) scale(1, 0.6); } 40% { opacity: 1; } }
+
+/* ---------- Bear area: halo, calendar, floor ---------- */
+.bx-bear-area {
+  grid-column: 2; grid-row: 1; position: relative; min-height: 0;
+  --step: min(23vw, 21rem);          /* how far a neighbour stands from the lead */
+  --headroom: calc(var(--text-date) * 0.55);
+  touch-action: pan-y;               /* horizontal swipes switch bears */
+}
 .bx-halo {
-  position: absolute; inset: 6% -10% -6% -4%; z-index: 0;
+  position: absolute; inset: 6% -10% -6% -4%; z-index: 0; pointer-events: none;
   background: radial-gradient(closest-side, var(--bx-halo), color-mix(in srgb, var(--bx-halo) 0%, transparent));
 }
-.bx-date-giant {
-  position: absolute; z-index: 0; top: 4%; left: 50%; transform: translateX(-50%); margin: 0;
-  font-family: var(--font-display); font-size: var(--text-date); line-height: 0.8; letter-spacing: -0.04em;
-  color: var(--bx-date); white-space: nowrap; user-select: none; pointer-events: none;
-}
-.bx-bear {
-  position: absolute; inset: 0; z-index: 1; margin: 0;
-  display: flex; align-items: flex-end; justify-content: center;
-  padding: calc(var(--text-date) * 0.55) 0 3%;
-}
-.bx-bear::after {
-  content: ""; position: absolute; z-index: -1; bottom: 1%; left: 50%; transform: translateX(-50%);
-  width: 70%; height: 9%; background: var(--shadow-floor);
-}
-.bx-bear img {
-  max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;
-  transform-origin: 50% 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none;
-  transition: transform var(--dur-base) var(--ease-squish), opacity var(--dur-fast) linear;
-}
-.bx-bear img[data-wide] { max-height: 78%; }
-.bx-bear img.is-pressed { transform: scale(1.035, 0.94); transition-duration: var(--dur-fast); transition-timing-function: var(--ease-settle); }
-.bx-bear img.is-leaving { opacity: 0; transform: translateY(0.75rem); transition-timing-function: var(--ease-settle); }
-.bx-bear img.is-entering { animation: bx-settle var(--dur-stage) var(--ease-squish) both; }
-@keyframes bx-settle { from { opacity: 0; transform: translateY(1.25rem) scale(0.97); } }
 
-/* Birthday tabs: calendar pages, not cards. */
-.bx-tabs { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; z-index: 2; border-top: 1px solid var(--color-line); }
+/* Tear-off calendar. The binding is a row of punched holes; pages stack beneath it. */
+.bx-cal { position: absolute; z-index: 0; top: 2%; left: 50%; transform: translateX(-50%); pointer-events: none; user-select: none; }
+.bx-cal-perf {
+  display: block; height: 0.55rem; margin: 0 6%;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--bx-date) 80%, var(--bx-cocoa)) 0 0.16rem, transparent 0.18rem) 0 0 / 1.1rem 100% repeat-x;
+  opacity: 0.38;
+}
+.bx-cal-pages { display: grid; }
+.bx-cal-page {
+  grid-area: 1 / 1; margin: 0.2rem 0 0;
+  font-family: var(--font-display); font-size: var(--text-date); line-height: 0.8; letter-spacing: -0.04em;
+  color: var(--bx-date); white-space: nowrap; transform-origin: 6% 0%;
+}
+.bx-cal-page.is-tearing { animation: bx-tear 760ms var(--ease-fall) forwards; z-index: 2; }
+.bx-cal-page.is-next { animation: bx-under 560ms var(--ease-settle) both; animation-delay: 220ms; }
+@keyframes bx-tear {
+  0%   { transform: rotate(0); }
+  22%  { transform: rotate(-5deg) translateY(1%); }            /* peels from the left of the binding */
+  100% { transform: translate(-6%, 70%) rotate(-21deg); opacity: 0; }
+}
+@keyframes bx-under { from { opacity: 0; transform: scale(0.97) translateY(2%); } }
+
+/* The floor. Positions come from --off (set per bear by app.js). */
+.bx-floor { position: absolute; inset: 0; z-index: 1; }
+.bx-floor-item {
+  --off: 0; --s: 1; --lift: 0%; --o: 1;
+  position: absolute; inset: var(--headroom) 0 3%;
+  display: flex; align-items: flex-end; justify-content: center;
+  pointer-events: none;
+  transform: translateX(calc(var(--step) * var(--off))) translateY(var(--lift)) scale(var(--s));
+  transform-origin: 50% 100%;
+  opacity: var(--o);
+  transition: transform var(--dur-travel) var(--ease-plush), opacity calc(var(--dur-travel) * 0.6) linear, filter var(--dur-travel) var(--ease-settle);
+  will-change: transform;
+}
+.bx-floor-item[data-place="lead"]     { --s: 1;    --lift: 0%;   --o: 1;    z-index: 4; }
+.bx-floor-item[data-place="side"]     { --s: 0.42; --lift: -9%;  --o: 0.92; z-index: 3; filter: saturate(0.8) brightness(1.03); }
+.bx-floor-item[data-place="back"]     { --s: 0.3;  --lift: -14%; --o: 0;    z-index: 1; }
+.bx-floor-item[data-off="-1"] { --off: -1; }
+.bx-floor-item[data-off="1"]  { --off: 1; }
+.bx-floor-item[data-off="0"], .bx-floor-item[data-off="2"] { --off: 0; }
+
+/* Squash layer: the physics. Hover gives a little; press squashes from the base; release springs back. */
+.bx-squash {
+  position: relative; display: flex; align-items: flex-end; justify-content: center;
+  max-height: 100%; max-width: 100%; height: 100%;
+  transform-origin: 50% 100%; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 640ms var(--ease-spring);
+}
+.bx-squash::after { /* contact shadow, squashes with the bear */
+  content: ""; position: absolute; z-index: -1; bottom: -1%; left: 50%; width: 72%; height: 9%;
+  transform: translateX(-50%); background: var(--shadow-floor);
+}
+.bx-squash img {
+  max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; align-self: flex-end;
+  transform-origin: 50% 100%; user-select: none; -webkit-user-drag: none; pointer-events: none;
+}
+.bx-floor-item[data-wide] .bx-squash img { max-height: 78%; }
+.bx-floor-item[data-place="lead"] .bx-squash img { animation: bx-breathe 5.6s ease-in-out infinite; }
+@keyframes bx-breathe { 50% { transform: scale(1.006, 1.014); } }
+
+@media (hover: hover) {
+  .bx-floor-item[data-place="lead"] .bx-squash:hover { transform: scale(1.025, 0.975); transition-duration: 380ms; transition-timing-function: var(--ease-settle); }
+  .bx-floor-item[data-place="side"] .bx-squash:hover { transform: translateY(-5%); transition-timing-function: var(--ease-plush); }
+}
+.bx-floor-item[data-place="lead"] .bx-squash.is-pressed { transform: scale(1.1, 0.86); transition-duration: 110ms; transition-timing-function: var(--ease-settle); }
+.bx-floor-item[data-place="lead"] .bx-squash.is-boing { animation: bx-boing 820ms both; }
+@keyframes bx-boing { /* a hop when tapped without holding */
+  0%   { transform: scale(1, 1); animation-timing-function: var(--ease-settle); }
+  18%  { transform: scale(1.1, 0.86); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  45%  { transform: translateY(-4%) scale(0.96, 1.06); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+  70%  { transform: scale(1.05, 0.93); animation-timing-function: var(--ease-settle); }
+  100% { transform: scale(1, 1); }
+}
+
+/* ---------- Birthday tabs: calendar pages with one sliding marker ---------- */
+.bx-tabs { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; z-index: 3; border-top: 1px solid var(--color-line); }
+.bx-tab-marker {
+  position: absolute; top: -2px; left: 0; width: 25%; height: 3px; border-radius: 3px; background: var(--color-accent);
+  transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 760ms var(--ease-plush);
+}
 .bx-tab {
   display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-items: center;
   column-gap: var(--space-3); text-align: left; padding: var(--space-4) var(--space-4) var(--space-5);
-  background: none; border: 0; border-top: 3px solid transparent; margin-top: -2px; cursor: pointer; color: var(--color-text);
-  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+  background: none; border: 0; cursor: pointer; color: var(--color-text);
+  transition: background-color var(--dur-base);
 }
 .bx-tab + .bx-tab { border-left: 1px solid var(--color-line); }
-.bx-tab:hover { background: color-mix(in srgb, var(--bx-cream-deep) 60%, transparent); }
-.bx-tab[aria-selected="true"] { border-top-color: var(--color-accent); }
-.bx-tab .bx-t-date { grid-column: 1; }
+.bx-tab .bx-t-date { grid-column: 1; transition: color var(--dur-base), transform var(--dur-base) var(--ease-plush); }
 .bx-tab[aria-selected="true"] .bx-t-date { color: var(--color-accent-text); }
-.bx-tab .bx-t-name { grid-column: 1; font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; }
+.bx-tab .bx-t-name { grid-column: 1; font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; transition: transform var(--dur-base) var(--ease-plush); }
 .bx-tab .bx-t-series { margin-left: var(--space-2); font-family: var(--font-sans); font-size: var(--text-small); color: var(--color-text-muted); letter-spacing: 0; text-transform: none; }
-.bx-tab img { grid-column: 2; grid-row: 1 / span 2; height: 3.25rem; width: auto; }
+.bx-tab img { grid-column: 2; grid-row: 1 / span 2; height: 3.25rem; width: auto; transform-origin: 50% 100%; transition: transform 520ms var(--ease-spring); }
+@media (hover: hover) {
+  .bx-tab:hover { background: color-mix(in srgb, var(--bx-cream-deep) 70%, transparent); }
+  .bx-tab:hover .bx-t-date { transform: translateY(-2px); }
+  .bx-tab:hover img { transform: translateY(-4px) rotate(-4deg); }
+}
+.bx-tab:active img { transform: scale(1.12, 0.84); transition-duration: 90ms; }
 
-/* ---------- Tablet: the four-item nav gets tight ---------- */
+/* ---------- Tablet ---------- */
 @media (max-width: 1080px) {
   .bx-nav { gap: var(--space-4); }
   .bx-actions { gap: var(--space-4); }
 }
 
-/* ---------- Mobile: bear on the first screen ---------- */
+/* ---------- Mobile: bear on the first screen; neighbours peek in from the edges ---------- */
 @media (max-width: 760px) {
   .bx-nav, .bx-bar-inner .bx-btn, .bx-samples .bx-samples-label { display: none; }
   .bx-bar-inner { height: 3.5rem; gap: var(--space-4); }
@@ -190,6 +300,9 @@ html { scroll-padding-top: 4.5rem; }
     display: grid; gap: var(--space-1); padding: var(--space-2) var(--shell-pad) var(--space-5);
     border-bottom: 1px solid var(--color-line); background: var(--color-bg);
   }
+  .bx-menu:not([hidden]) > * { animation: bx-rise 420ms var(--ease-settle) both; }
+  .bx-menu > :nth-child(2) { animation-delay: 40ms; } .bx-menu > :nth-child(3) { animation-delay: 80ms; }
+  .bx-menu > :nth-child(4) { animation-delay: 120ms; } .bx-menu > :nth-child(5) { animation-delay: 160ms; }
   .bx-menu a { padding: var(--space-3) 0; font-size: 1.125rem; font-weight: var(--weight-strong); border-bottom: 1px solid var(--color-line); }
   .bx-menu .bx-btn { margin-top: var(--space-4); }
 
@@ -201,9 +314,12 @@ html { scroll-padding-top: 4.5rem; }
   .bx-copy { display: contents; }
   .bx-stamp  { grid-area: stamp; padding-top: var(--space-2); }
   .bx-claim  { grid-area: claim; margin-top: var(--space-2); }
-  .bx-bear-area { grid-area: bear; grid-column: auto; grid-row: auto; height: clamp(18rem, 47svh, 27rem); margin-top: var(--space-2); }
-  .bx-bear { padding-top: calc(var(--text-date) * 0.5); }
-  .bx-date-giant { top: 0; }
+  .bx-bear-area {
+    grid-area: bear; grid-column: auto; grid-row: auto; height: clamp(18rem, 47svh, 27rem); margin-top: var(--space-2);
+    --step: 41vw; --headroom: calc(var(--text-date) * 0.5);
+  }
+  .bx-floor-item[data-place="side"] { --s: 0.46; --lift: -4%; --o: 0.85; }
+  .bx-cal { top: 0; }
   .bx-halo { inset: 4% -20% 0; }
   .bx-nameblock { grid-area: name; margin-top: var(--space-2); display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
   .bx-name { font-size: clamp(3.5rem, 17vw, 4.5rem); }
@@ -218,9 +334,14 @@ html { scroll-padding-top: 4.5rem; }
   .bx-specs { grid-area: specs; }
   .bx-stage-grid > *, .bx-copy > * { padding-inline: var(--shell-pad); }
   .bx-bear-area, .bx-tabs { padding-inline: 0; margin-inline: var(--shell-pad); }
+  .bx-bear-area { margin-inline: 0; } /* full-bleed so neighbours can peek in from the screen edges */
 }
 
+/* ---------- Reduced motion: everything lands instantly, nothing idles ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .bx-bear img, .bx-bear img.is-entering { animation: none; transition: none; }
-  .bx-bear img.is-pressed { transform: none; }
+  .bx-floor-item, .bx-squash, .bx-tab-marker, .bx-sync, .bx-btn, .bx-btn .bx-arrow, .bx-nav a::after { transition: none !important; }
+  .bx-squash img, .bx-cal-page, .bx-copy.is-in .bx-sync, .bx-copy.is-in .bx-name .bx-l,
+  .bx-squash.is-boing, .bx-samples .bx-count.is-bump, .bx-menu > * { animation: none !important; }
+  .bx-squash.is-pressed, .bx-squash:hover { transform: none !important; }
+  .bx-cal-page.is-tearing { display: none; }
 }

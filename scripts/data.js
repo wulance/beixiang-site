@@ -338,10 +338,10 @@ window.BEIXIANG_ATELIER = {
     /* Which bear leads the home hero, by the visitor's local month-day (inclusive).
        APPROVED by the owner (Nov 2026): the seasonal principle and these exact ranges. */
     seasonalLead: [
-      { from: "01-01", to: "05-31", bear: "bibi" },  // spring garden; born 05.20
-      { from: "06-01", to: "08-31", bear: "milo" },  // summer travel; born 08.18
-      { from: "09-01", to: "10-31", bear: "nox" },   // Halloween; born 10.31
-      { from: "11-01", to: "12-31", bear: "noel" }   // winter holidays; born 12.24
+      { from: "01-01", to: "05-31", bear: "bibi", zh: "春日花园", en: "Spring garden" },  // born 05.20
+      { from: "06-01", to: "08-31", bear: "milo", zh: "夏日旅行", en: "Summer travel" },  // born 08.18
+      { from: "09-01", to: "10-31", bear: "nox", zh: "万圣夜", en: "Halloween" },         // born 10.31
+      { from: "11-01", to: "12-31", bear: "noel", zh: "冬日节庆", en: "Winter holidays" } // born 12.24
     ],
     fallback: "noel",
     lineup: [
@@ -391,26 +391,26 @@ window.BEIXIANG_ATELIER = {
       btn_view_passport: "查看档案",
       btn_add_sample: "+ 加入选样",
       scroll_cue: "向下探索旗舰熊系列",
-      uni_kicker: "SERIES 01 · SOFT-CUDDLY FLAGSHIP COLLECTION",
+      uni_kicker: "第一系列 · 四只旗舰熊",
       uni_title: "Meet the Beixiang Bears<br><span>纯白棚拍旗舰系列 · 每一只熊都有独特角色与礼盒故事</span>",
       uni_lead: "全系列统一采用自然蓬松乱毛脸型、稳坐大脚掌比例与贝翔原创黄铜星扣织唛耳标——覆盖复古手提箱礼盒、暗夜星翼变装、松林丝绒节庆与蜜蜂衍缝翅膀 4 大爆款方向，全部支持 OEM/ODM 换色与品牌专属定制。",
       cat_all: "全部旗舰系列 (4)",
       cat_gift: "礼盒与节庆纪念款 (2)",
       cat_costume: "创意翅膀变装款 (2)",
-      fab_kicker: "TACTILE MATERIAL LIBRARY · 爆款溢价的核心密码",
+      fab_kicker: "面料库 · 爆款溢价的核心密码",
       fab_title: "4 大高定绒面与异材质工艺矩阵",
       fab_lead: "决定一只毛绒熊卖 30 元还是 399 元的，从来不是填充棉，而是第一眼的哑光乱毛质感、丝绒与麂皮的异材质反差，以及拿在手里的扎实配重。",
-      mark_kicker: "THE BEIXIANG MARK · 源于真材实料的信任符号",
+      mark_kicker: "贝翔印记 · 源于真材实料的信任符号",
       mark_title: "像百年老牌一样，<br><span>把品控做成看得见的“品牌勋章”</span>",
       mark_lead: "从左耳上的拉丝黄铜星扣织唛、胸前的压印星形皮牌，到脚底银丝刺绣与双层防漏重力微珠内胆——以下均来自贝翔真实大货工艺与可定制品控体系，帮助你的品牌建立清晰的防伪与分级溢价。",
-      fac_kicker: "VERIFIED MASS PRODUCTION · 邢台源头工厂真实大货",
+      fac_kicker: "邢台源头工厂 · 真实大货",
       fac_title: "不止会出概念图，<br><span>这是我们产线正在稳定出货的实物水准</span>",
       fac_lead: "河北贝翔玩具科技有限公司坐落于邢台内丘工业园区，自有独立纸样打版房、微型娃衣精工车缝线与出口检针品控室。以下均为现款成熟大货实拍，支持现货选样或贴牌改款。",
       fcat_gardener: "园丁换装熊 · 5 套精工娃衣",
       fcat_pets: "掌心重力颗粒萌宠 (4 款)",
       fcat_scholar: "高校毕业博士熊 · 礼赠定制",
       fcat_snake: "40cm 包胶铁丝造型小蛇",
-      oem_kicker: "BESPOKE OEM & ODM STUDIO · 5–7 天极速立体打版",
+      oem_kicker: "OEM / ODM 定制 · 5–7 天极速立体打版",
       oem_title: "在线配置你的品牌定制方案",
       oem_lead: "支持来图开发、基于第一系列旗舰熊型换色/换装/配手提箱，或高校与企业联名定制。自由组合工艺参数，一键生成标准打版询价单。",
       oem_s1: "01 · 旗舰熊型与变装廓形",

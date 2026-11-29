@@ -9,9 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Young+Serif&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/main.css?v=31">
-  <link rel="stylesheet" href="styles/tokens.css?v=31">
-  <link rel="stylesheet" href="styles/hero.css?v=31">
+  <link rel="stylesheet" href="styles/main.css?v=32">
+  <link rel="stylesheet" href="styles/tokens.css?v=32">
+  <link rel="stylesheet" href="styles/hero.css?v=32">
+  <link rel="stylesheet" href="styles/system.css?v=32">
 </head>
 <body>
 
@@ -58,27 +59,35 @@
     <section class="bx-stage" id="hero" data-bear="noel" aria-labelledby="heroClaim">
       <div class="bx-shell bx-stage-grid">
         <div class="bx-copy">
-          <p class="bx-stamp bx-note"><span class="bx-dot" aria-hidden="true"></span><span id="heroNo">No.03 / 04</span> · <span data-i18n="hero_born">生日</span> <strong id="heroDate">12.24</strong></p>
-          <!-- Headline: WORKING COPY, not final (owner review, Nov 2026). -->
+          <p class="bx-stamp bx-note bx-sync" style="--d:0"><span class="bx-dot" aria-hidden="true"></span><span id="heroNo">No.03 / 04</span> · <span data-i18n="hero_born">生日</span> <strong id="heroDate">12.24</strong></p>
+          <!-- Headline: WORKING COPY, not final (owner review, Nov 2026). Does not animate on switch. -->
           <h1 class="bx-claim" id="heroClaim" data-i18n="hero_claim">每只熊，都有生日。</h1>
           <div class="bx-nameblock" id="heroPanel" role="tabpanel" aria-labelledby="heroTab-noel">
-            <h2 class="bx-name" id="heroName">Noel</h2>
-            <p class="bx-fullname" id="heroFullName">松林丝绒礼帽熊</p>
+            <h2 class="bx-name" id="heroName" aria-label="Noel">Noel</h2>
+            <p class="bx-fullname bx-sync" style="--d:2" id="heroFullName">松林丝绒礼帽熊</p>
           </div>
-          <p class="bx-bio" id="heroBio">“歪戴一顶松绿丝绒帽，专程赴一场冬日之约。”</p>
-          <ul class="bx-specs bx-note" id="heroSpecs"><li>香槟燕麦乱毛 × 松绿丝绒</li><li>28cm</li><li>起订 300 件</li></ul>
-          <div class="bx-ctas">
-            <button type="button" class="bx-btn bx-btn-accent" id="heroMeetBtn">认识 Noel →</button>
+          <p class="bx-bio bx-sync" style="--d:3" id="heroBio">“歪戴一顶松绿丝绒帽，专程赴一场冬日之约。”</p>
+          <ul class="bx-specs bx-note bx-sync" style="--d:4" id="heroSpecs"><li>香槟燕麦乱毛 × 松绿丝绒</li><li>28cm</li><li>起订 300 件</li></ul>
+          <div class="bx-ctas bx-sync" style="--d:5">
+            <button type="button" class="bx-btn bx-btn-accent" id="heroMeetBtn">认识 Noel <span class="bx-arrow" aria-hidden="true">→</span></button>
             <button type="button" class="bx-textlink" id="heroCustomBtn">以 Noel 为原型定制</button>
           </div>
         </div>
 
-        <div class="bx-bear-area">
+        <!-- Four bears on one floor. Positions are set by app.js (data-off / data-place).
+             The floor is pointer-only; the tabs below are the keyboard and screen-reader control. -->
+        <div class="bx-bear-area" id="heroArea">
           <div class="bx-halo" aria-hidden="true"></div>
-          <p class="bx-date-giant" id="heroDateGiant" aria-hidden="true">12.24</p>
-          <figure class="bx-bear">
-            <img id="heroBearImg" src="assets/hero/noel.webp" width="769" height="876" alt="Noel：香槟色卷毛熊，戴松绿色丝绒尖帽，系绿色缎带蝴蝶结">
-          </figure>
+          <div class="bx-cal" aria-hidden="true">
+            <span class="bx-cal-perf"></span>
+            <div class="bx-cal-pages" id="heroCal"><p class="bx-cal-page">12.24</p></div>
+          </div>
+          <div class="bx-floor" id="heroFloor">
+            <div class="bx-floor-item" data-key="milo" data-off="2" data-place="back" data-wide aria-hidden="true"><span class="bx-squash"><img src="assets/hero/milo.webp" width="874" height="603" alt=""></span></div>
+            <div class="bx-floor-item" data-key="nox" data-off="-1" data-place="side" aria-hidden="true"><span class="bx-squash"><img src="assets/hero/nox.webp" width="882" height="831" alt=""></span></div>
+            <div class="bx-floor-item" data-key="noel" data-off="0" data-place="lead"><span class="bx-squash"><img src="assets/hero/noel.webp" width="769" height="876" alt="Noel：香槟色卷毛熊，戴松绿色丝绒尖帽，系绿色缎带蝴蝶结"></span></div>
+            <div class="bx-floor-item" data-key="bibi" data-off="1" data-place="side" aria-hidden="true"><span class="bx-squash"><img src="assets/hero/bibi.webp" width="790" height="877" alt=""></span></div>
+          </div>
         </div>
 
         <div class="bx-tabs" role="tablist" aria-label="Series 01" id="heroTabs"></div>
@@ -113,6 +122,29 @@
     </section>
 
     <!-- ================================================================
+         02b. SEASONAL BAND: the lead bear's season, full colour.
+         Filled by app.js from DATA.hero (season, dates, countdown to birthday).
+         Band copy is DRAFT for owner approval.
+         ================================================================ -->
+    <section class="bx-season" id="season" data-bear="noel" aria-labelledby="seasonTitle">
+      <div class="bx-season-drift" aria-hidden="true"><span id="seasonDrift">Noel · Noel · Noel · Noel ·</span></div>
+      <div class="bx-shell bx-season-grid">
+        <div class="bx-season-copy">
+          <p class="bx-note bx-season-meta" id="seasonMeta">11.01 – 12.31 · 冬日节庆</p>
+          <h2 class="bx-season-title" id="seasonTitle">Noel 的季节</h2>
+          <p class="bx-season-count"><strong id="seasonDays">26</strong><span id="seasonCountLabel">天后，Noel 过生日</span></p>
+          <div class="bx-season-ctas">
+            <button type="button" class="bx-btn bx-btn-season" id="seasonCustomBtn">做一款 Noel 节日礼盒 <span class="bx-arrow" aria-hidden="true">→</span></button>
+            <button type="button" class="bx-textlink bx-textlink-season" id="seasonMeetBtn">认识 Noel</button>
+          </div>
+        </div>
+        <figure class="bx-season-bear">
+          <img id="seasonImg" src="assets/hero/noel.webp" width="769" height="876" alt="" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================================
          03. TACTILE FABRIC & TEXTURE LAB (面料质感与溢价密码)
          ================================================================ -->
     <section class="section-white" id="fabrics">
@@ -136,25 +168,39 @@
     </section>
 
     <!-- ================================================================
-         04. DARK VELVET SPOTLIGHT — "THE BEIXIANG MARK" (Steiff 式品质印记)
+         04. THE BEIXIANG MARK: header, pinned materials story (real factory
+         close-ups from DATA.macroProofs), then the tag tiers.
          ================================================================ -->
-    <section class="section-obsidian" id="craft-mark">
+    <section class="section-warm bx-mark" id="craft-mark">
       <div class="container">
         <div class="section-header-split reveal-up">
           <div>
-            <span class="kicker kicker-gold" data-i18n="mark_kicker">THE BEIXIANG MARK · 源于真材实料的信任符号</span>
-            <h2 class="section-title title-light" data-i18n="mark_title">像百年老牌一样，<br><span>把品控做成看得见的“品牌勋章”</span></h2>
+            <span class="kicker" data-i18n="mark_kicker">THE BEIXIANG MARK · 源于真材实料的信任符号</span>
+            <h2 class="section-title" data-i18n="mark_title">像百年老牌一样，<br><span>把品控做成看得见的“品牌勋章”</span></h2>
           </div>
-          <p class="section-lead lead-light" data-i18n="mark_lead">
+          <p class="section-lead" data-i18n="mark_lead">
             从耳廓上的拉丝黄铜星扣织唛、胸前的压印星形皮牌，到脚底银丝刺绣与双层防漏重力微珠内胆——以下 4 组均来自贝翔真实大货工艺与可定制品控体系，帮助你的品牌建立清晰的防伪与分级溢价。
           </p>
         </div>
 
-        <!-- Brand Tag Tier Strip (Steiff-inspired visual hierarchy) -->
-        <div class="tag-tiers reveal-up" id="tagTiersMount"></div>
+      </div>
 
-        <!-- 4 Real Macro Craft Cards (Using Beixiang's REAL macro photography!) -->
-        <div class="craft-macro-grid" id="craftMacroGrid"></div>
+      <!-- Pinned story: scroll moves through four close-ups; each opens like a loupe. -->
+      <div class="bx-mat" id="materials">
+        <div class="bx-mat-sticky">
+          <div class="bx-shell bx-mat-grid">
+            <div class="bx-mat-text">
+              <p class="bx-note bx-mat-count"><span id="matIndex">01</span> / <span id="matTotal">04</span></p>
+              <div class="bx-mat-chapters" id="matChapters"></div>
+              <ol class="bx-mat-dots" id="matDots" aria-hidden="true"></ol>
+            </div>
+            <div class="bx-mat-loupe" id="matLoupe" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="tag-tiers reveal-up" id="tagTiersMount"></div>
       </div>
     </section>
 
@@ -394,7 +440,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="scripts/data.js?v=31"></script>
-  <script src="scripts/app.js?v=31"></script>
+  <script src="scripts/data.js?v=32"></script>
+  <script src="scripts/app.js?v=32"></script>
 </body>
 </html>
